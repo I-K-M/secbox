@@ -1,4 +1,4 @@
-FROM golang:1.27.1-trixie@sha256:3b77fc618ec235a1ab412de7737f120dd507c57e8d87de4cbb7994fb94275ed5 AS go-tools
+FROM golang:1.27.3-trixie@sha256:af1bfc2614ebb1dbd31af514b78740fd678850e76498762b425ecee4c5c6ea80 AS go-tools
 
 # Verify module source through the Go checksum database and prevent automatic
 # downloads of a different compiler by a dependency's toolchain directive.
@@ -24,7 +24,7 @@ RUN git init /nikto \
     && cp /nikto/program/nikto.conf.default /nikto/program/nikto.conf \
     && sed -i 's/^UPDATES=yes/UPDATES=no/' /nikto/program/nikto.conf
 
-FROM debian:trixie-slim@sha256:a99cfc517144bc59b1978475ec53b46ecabec7e43635402ee5b77cc54cd1b20a
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 
 LABEL org.opencontainers.image.title="Secbox" \
       org.opencontainers.image.description="Disposable security assessment toolbox" \
