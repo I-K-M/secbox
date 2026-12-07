@@ -126,6 +126,25 @@ nuclei -u https://YOUR_AUTHORISED_TARGET -duc
 
 Templates and caches in the home directory disappear on exit. Local templates can instead be stored under `/work` and supplied with `-t`. Updated templates are separate from the signed image's toolchain.
 
+## Extended lab toolchain
+
+The V2 lab image also includes Binutils, GDB, strace, ltrace, Sleuth Kit,
+Volatility 3, Python EVTX/PE/ELF/Capstone/YARA libraries, Scapy, Impacket,
+LDAP and SMB clients, Kerberos utilities, Gitleaks, Bandit, ShellCheck and
+checksec. These additions are subject to the same image CI gates.
+
+For benign forensic fixtures, disable container networking explicitly:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.offline.yml run --rm secbox
+```
+
+Volatility may require matching symbol files prepared from trusted sources.
+Use its offline mode when analysing local dumps. Debugging commands may be
+restricted by the default runtime; do not disable the default restrictions
+to execute unknown binaries. Use a dedicated isolated VM instead.
+Burp Suite, Ghidra GUI and Wireshark GUI remain separate installations.
+
 ## CI and signed images
 
 Every PR and `main` push runs ShellCheck, actionlint, Compose validation, Trivy repository scans, native builds for both architectures, tool smoke tests, and runtime tests of each profile. Image scanning checks Debian packages and embedded Go dependencies. Fixed HIGH/CRITICAL image vulnerabilities block the pipeline; the complete report also retains unfixed findings.
