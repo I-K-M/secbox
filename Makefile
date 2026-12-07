@@ -1,4 +1,4 @@
-.PHONY: setup build shell check raw vpn config audit test clean
+.PHONY: setup build shell check raw vpn offline ready config audit test clean
 
 COMPOSE = docker compose
 SECBOX_UID ?= $(shell id -u)
@@ -17,6 +17,13 @@ shell: setup
 
 check: setup
 	$(COMPOSE) run --rm secbox secbox-check
+
+ready: build
+	$(COMPOSE) run --rm secbox secbox-check
+	@echo "Secbox is ready. Run make shell or make offline."
+
+offline: setup
+	$(COMPOSE) -f docker-compose.yml -f docker-compose.offline.yml run --rm secbox
 
 raw: setup
 	$(COMPOSE) -f docker-compose.yml -f docker-compose.raw.yml run --rm secbox

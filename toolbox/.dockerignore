@@ -6,3 +6,4 @@
 !nikto.sh
 !go.mod
 !go.sum
+!volatility-requirements.txt

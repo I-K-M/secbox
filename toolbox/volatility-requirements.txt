@@ -1,0 +1,2 @@
+# PyPI universal wheel; see https://pypi.org/project/volatility3/2.28.2/
+volatility3==2.28.2 --hash=sha256:0461d6dd71b9ddbaf70c96e079c06efdf174ac65383b3dcf10dd165181fbd3c3
