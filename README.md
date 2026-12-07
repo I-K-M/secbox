@@ -128,6 +128,8 @@ Templates and caches in the home directory disappear on exit. Local templates ca
 
 ## Extended lab toolchain
 
+On Linux or WSL2 with Docker Compose v2 and Make, run `make ready` to build and check the image, then `make shell` for a normal session or `make offline` for offline inspection. The `work/` directory persists across sessions. A successful local tool check is not a substitute for the full release CI.
+
 The V2 lab image also includes Binutils, GDB, strace, ltrace, Sleuth Kit,
 Volatility 3, Python EVTX/PE/ELF/Capstone/YARA libraries, Scapy, Impacket,
 LDAP and SMB clients, Kerberos utilities, Gitleaks, Bandit, ShellCheck and
