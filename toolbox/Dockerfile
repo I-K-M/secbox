@@ -40,7 +40,21 @@ RUN apt-get update \
         tcpdump tshark masscan traceroute openvpn \
         sqlmap whatweb hydra john hashcat \
         yara exiftool binwalk openssl perl libnet-ssleay-perl liburi-perl libxml-writer-perl \
+        binutils gdb strace ltrace xxd unzip zip sleuthkit \
+        python3-evtx python3-pefile python3-elftools python3-capstone python3-yara \
+        python3-scapy python3-impacket python3-ldap3 \
+        smbclient ldap-utils krb5-user openssh-client snmp \
+        gitleaks bandit shellcheck checksec \
     && rm -rf /var/lib/apt/lists/*
+
+# Volatility is installed from a hash-locked universal wheel. Its mandatory
+# pefile dependency and optional YARA/Capstone bindings come from Debian.
+COPY volatility-requirements.txt /tmp/volatility-requirements.txt
+RUN python3 -m venv --system-site-packages /opt/volatility \
+    && /opt/volatility/bin/pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes -r /tmp/volatility-requirements.txt \
+    && ln -s /opt/volatility/bin/vol /usr/local/bin/vol \
+    && ln -s /opt/volatility/bin/volshell /usr/local/bin/volshell \
+    && rm /tmp/volatility-requirements.txt
 
 COPY --from=go-tools /go/bin/ /usr/local/bin/
 COPY --from=go-tools /nikto/program/ /opt/nikto/
